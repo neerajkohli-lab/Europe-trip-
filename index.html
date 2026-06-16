@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euro '26 — Family Road Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --ivory:   #F9F6F0;
+  --linen:   #EDE8DF;
+  --stone:   #D6CFBF;
+  --water:   #B8D4DC;
+  --teal:    #3A7D8C;
+  --teal-dk: #1F5260;
+  --amber:   #C8883A;
+  --amber-lt:#F0C97A;
+  --rust:    #B85C3A;
+  --ink:     #1A2028;
+  --mist:    #6B7D85;
+  --white:   #FFFFFF;
+  --shadow:  0 2px 20px rgba(26,32,40,0.08);
+  --shadow-hover: 0 8px 40px rgba(26,32,40,0.14);
+  --r: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── DEDICATION BANNER ─── */
+.dedication {
+  background: var(--teal-dk);
+  color: rgba(255,255,255,0.75);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  font-family: 'Space Mono', monospace;
+}
+.dedication strong { color: var(--amber-lt); font-weight: 700; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 24px 60px;
+  background: linear-gradient(170deg, #EAF3F6 0%, #EDE8DF 45%, #F9F6F0 100%);
+}
+
+/* Signature element: animated topographic rings */
+.topo-rings {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 800px; height: 800px;
+}
+.topo-rings circle {
+  fill: none;
+  stroke: rgba(58,125,140,0.07);
+  stroke-width: 1.5;
+  animation: pulseRing 6s ease-in-out infinite;
+}
+.topo-rings circle:nth-child(1) { r: 80;  animation-delay: 0s; }
+.topo-rings circle:nth-child(2) { r: 160; animation-delay: 0.6s; }
+.topo-rings circle:nth-child(3) { r: 240; animation-delay: 1.2s; }
+.topo-rings circle:nth-child(4) { r: 320; animation-delay: 1.8s; }
+.topo-rings circle:nth-child(5) { r: 400; animation-delay: 2.4s; }
+@keyframes pulseRing {
+  0%,100% { opacity: 0.4; }
+  50%      { opacity: 1;   }
+}
+
+.hero-inner { position: relative; z-index: 2; text-align: center; max-width: 820px; }
+
+.hero-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.hero-kicker::before, .hero-kicker::after {
+  content: '';
+  display: inline-block;
+  width: 40px; height: 1px;
+  background: var(--teal);
+  opacity: 0.5;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(72px, 14vw, 140px);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.hero h1 .year {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 300;
+  color: var(--mist);
+  letter-spacing: 0.06em;
+  margin-bottom: 40px;
+  font-style: italic;
+}
+
+.hero-flags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.hero-flag {
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 100px;
+  padding: 7px 18px;
+  font-size: 13px;
+  color: var(--ink);
+  display: flex; align-items: center; gap: 7px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+}
+.divider-dot { color: var(--stone); font-size: 20px; line-height: 1; }
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+  padding: 32px 40px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--teal);
+}
+.stat-lbl {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-top: 4px;
+}
+
+/* ─── SCROLL INDICATOR ─── */
+.scroll-cue {
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--mist);
+  animation: bobDown 2s ease-in-out infinite;
+}
+@keyframes bobDown {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(6px); }
+}
+.scroll-cue svg { opacity: 0.4; }
+
+/* ─── STICKY NAV ─── */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(249,246,240,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--linen);
+  padding: 0 24px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: max-content;
+  padding: 0;
+  height: 54px;
+}
+.nav-item {
+  display: flex; align-items: center;
+  gap: 6px;
+  padding: 0 20px;
+  height: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mist);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-item:hover { color: var(--teal); border-color: var(--teal); }
+.nav-item.active { color: var(--teal); border-color: var(--teal); }
+.nav-item .nav-dates {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--stone);
+  font-weight: 400;
+}
+.nav-sep { width: 1px; height: 20px; background: var(--linen); flex-shrink: 0; }
+
+/* ─── TRIP TIPS ─── */
+.trip-tips-wrap {
+  background: linear-gradient(135deg, #EAF3F6 0%, #EDE8DF 100%);
+  padding: 48px 24px;
+}
+.trip-tips-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.section-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.tip-chip {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex; gap: 12px; align-items: flex-start;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+}
+.tip-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.tip-text { font-size: 13px; color: var(--mist); line-height: 1.55; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ─── DESTINATION SECTIONS ─── */
+.destinations { max-width: 1120px; margin: 0 auto; padding: 0 20px 80px; }
+
+.dest-section { padding: 64px 0 0; }
+
+.dest-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--linen);
+  margin-bottom: 32px;
+}
+.dest-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  font-weight: 300;
+  color: var(--linen);
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+.dest-title-block {}
+.dest-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+.dest-city {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+}
+.dest-country {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--mist);
+  margin-top: 2px;
+}
+.dest-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+.dest-dates {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  line-height: 1.6;
+}
+.dest-drive {
+  font-size: 12px;
+  color: var(--mist);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ─── ACTIVITY CARDS ─── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 0;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(214,207,191,0.5);
+  transition: transform 0.25s cubic-bezier(.25,.8,.25,1), box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal) 0%, var(--water) 100%);
+}
+.card-stripe.amber {
+  background: linear-gradient(90deg, var(--amber) 0%, var(--amber-lt) 100%);
+}
+.card-stripe.rust {
+  background: linear-gradient(90deg, var(--rust) 0%, #D4906A 100%);
+}
+
+.card-body { padding: 22px 24px 20px; flex: 1; display: flex; flex-direction: column; }
+
+.card-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.card-emoji { font-size: 30px; line-height: 1; }
+.card-tags { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.tag-family  { background: #FFF3E0; color: #B8720A; }
+.tag-teen    { background: #E3F5E8; color: #2A7040; }
+.tag-culture { background: #EDE7F6; color: #5733A0; }
+.tag-food    { background: #FDE8E4; color: #A8350A; }
+.tag-outdoor { background: #E0EFF8; color: #1A5C8C; }
+.tag-free    { background: #E8F5E9; color: #1B6B30; }
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.card-desc {
+  font-size: 13.5px;
+  color: var(--mist);
+  line-height: 1.65;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--linen);
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  color: var(--stone);
+}
+.card-meta-item { display: flex; align-items: center; gap: 5px; }
+.card-meta-item .mi-icon { font-size: 12px; }
+
+/* ─── FOOTER ─── */
+.site-footer {
+  background: var(--teal-dk);
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  padding: 36px 24px;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.site-footer .ft-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 6px;
+}
+.site-footer strong { color: var(--amber-lt); font-weight: 600; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 680px) {
+  .dest-header { grid-template-columns: 1fr; gap: 8px; }
+  .dest-num { font-size: 48px; }
+  .dest-meta { text-align: left; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 28px; padding: 24px; }
+  .stat-num { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-rings circle, .scroll-cue { animation: none; }
+  .card { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- DEDICATION -->
+<div class="dedication">
+  Created by <strong>Neeraj Kohli</strong> &nbsp;·&nbsp; For <strong>Cheshta & Rajat's</strong> viewing &nbsp;·&nbsp; Euro '26 Family Road Trip
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <!-- Signature: topographic pulse rings -->
+  <svg class="topo-rings" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="400" cy="400"/>
+    <circle cx="400" cy="400"/>
+    <circle cx="400" cy="400"/>
+    <circle cx="400" cy="400"/>
+    <circle cx="400" cy="400"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-kicker">Aug 22 – Sep 1, 2026 &nbsp;·&nbsp; 6 Travellers &nbsp;·&nbsp; Road Trip</div>
+    <h1>Euro <span class="year">'26</span></h1>
+    <p class="hero-subtitle">Netherlands · Germany · Denmark</p>
+
+    <div class="hero-flags">
+      <div class="hero-flag"><span>🇳🇱</span> Netherlands</div>
+      <span class="divider-dot">·</span>
+      <div class="hero-flag"><span>🇩🇪</span> Germany</div>
+      <span class="divider-dot">·</span>
+      <div class="hero-flag"><span>🇩🇰</span> Denmark</div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">11</div><div class="stat-lbl">Days</div></div>
+      <div class="stat-item"><div class="stat-num">7</div><div class="stat-lbl">Cities</div></div>
+      <div class="stat-item"><div class="stat-num">6</div><div class="stat-lbl">Travellers</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Countries</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>scroll</span>
+    <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 1L8 9L15 1" stroke="#6B7D85" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<!-- ═══════════════════ STICKY NAV ═══════════════════ -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a class="nav-item" href="#rotterdam">🇳🇱 Rotterdam <span class="nav-dates">22–24 Aug</span></a>
+    <div class="nav-sep"></div>
+    <a class="nav-item" href="#bremen">🇩🇪 Bremen <span class="nav-dates">24–25 Aug</span></a>
+    <div class="nav-sep"></div>
+    <a class="nav-item" href="#hamburg1">🇩🇪 Hamburg I <span class="nav-dates">25–26 Aug</span></a>
+    <div class="nav-sep"></div>
+    <a class="nav-item" href="#copenhagen">🇩🇰 Copenhagen <span class="nav-dates">26–28 Aug</span></a>
+    <div class="nav-sep"></div>
+    <a class="nav-item" href="#hamburg2">🇩🇪 Hamburg II <span class="nav-dates">28–29 Aug</span></a>
+    <div class="nav-sep"></div>
+    <a class="nav-item" href="#giethoorn">🇳🇱 Giethoorn <span class="nav-dates">29–31 Aug</span></a>
+    <div class="nav-sep"></div>
+    <a class="nav-item" href="#amsterdam">🇳🇱 Amsterdam <span class="nav-dates">31 Aug–1 Sep</span></a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ TIPS ═══════════════════ -->
+<div class="trip-tips-wrap">
+  <div class="trip-tips-inner">
+    <div class="section-eyebrow">Before You Go</div>
+    <div class="section-heading">Planning notes for your group</div>
+    <div class="tips-grid">
+      <div class="tip-chip"><div class="tip-icon">👨‍👩‍👦‍👦</div><div class="tip-text"><strong>Your group:</strong> 4 adults + a 16-yr-old + an 11-yr-old. Activities are tagged for teen & family suitability throughout.</div></div>
+      <div class="tip-chip"><div class="tip-icon">⛴️</div><div class="tip-text"><strong>Copenhagen crossing:</strong> Drive via the Øresund Bridge (through Sweden) or take the Puttgarden–Rødby ferry — book the ferry in advance.</div></div>
+      <div class="tip-chip"><div class="tip-icon">🌡️</div><div class="tip-text"><strong>August weather:</strong> Northern Europe stays light until 9pm. Expect 18–24°C — pack light layers for evenings by the water.</div></div>
+      <div class="tip-chip"><div class="tip-icon">🎡</div><div class="tip-text"><strong>Book ahead:</strong> Miniatur Wunderland Hamburg, Tivoli Gardens, and Rijksmuseum tickets sell out — reserve online before you fly.</div></div>
+      <div class="tip-chip"><div class="tip-icon">⛵</div><div class="tip-text"><strong>Giethoorn is car-free.</strong> Park at the designated village lots and explore by whisper boat or bicycle — the only ways to move here.</div></div>
+      <div class="tip-chip"><div class="tip-icon">💳</div><div class="tip-text"><strong>Money:</strong> Netherlands, Germany & Denmark are card-friendly. Denmark uses Danish Krone (not Euro) — a small amount of DKK is handy.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ DESTINATIONS ═══════════════════ -->
+<div class="destinations">
+
+  <!-- ── ROTTERDAM ── -->
+  <section class="dest-section" id="rotterdam">
+    <div class="dest-header">
+      <div class="dest-num">01</div>
+      <div class="dest-title-block">
+        <div class="dest-eyebrow">🇳🇱 Netherlands · 2 nights</div>
+        <div class="dest-city">Rotterdam</div>
+        <div class="dest-country">The boldest, most modern city in the Netherlands</div>
+      </div>
+      <div class="dest-meta">
+        <div class="dest-dates">Aug 22 – 24<br>✈ Arrive Amsterdam, drive south ~1 hr</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🌉</div>
+            <div class="card-tags"><span class="tag tag-outdoor">Outdoor</span><span class="tag tag-free">Free</span></div>
+          </div>
+          <div class="card-title">Erasmus Bridge & Waterfront Walk</div>
+          <div class="card-desc">Rotterdam's iconic swan-shaped cable-stayed bridge is a perfect first-afternoon photo stop. Walk the Boompjeskade waterfront past towering container ships and chic riverside restaurants — the ideal introduction to this boldly rebuilt port city.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1–2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free</div>
+            <div class="card-meta-item"><span class="mi-icon">👶</span> All ages</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🏠</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span><span class="tag tag-teen">Teen pick</span></div>
+          </div>
+          <div class="card-title">Cube Houses (Kubuswoningen)</div>
+          <div class="card-desc">Piet Blom's tilted yellow cube houses are among Europe's most surreal architecture. Visit the Show Cube inside to understand how people actually live in these 45°-tilted spaces — genuinely mind-bending for everyone, especially the teens.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1 hr</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €3.50</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> Overblaak</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe rust"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🛒</div>
+            <div class="card-tags"><span class="tag tag-food">Food</span><span class="tag tag-family">Family</span></div>
+          </div>
+          <div class="card-title">Markthal — Europe's Food Cathedral</div>
+          <div class="card-desc">An enormous arched food market with a jaw-dropping ceiling mural. Dutch cheese, stroopwafels, Indonesian satay, fresh herring — lunch here covers every appetite. The 11-year-old will love the sheer spectacle of the space as much as the food.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1.5 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> ~€15–20/person</div>
+            <div class="card-meta-item"><span class="mi-icon">🕐</span> Mon–Sat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🚢</div>
+            <div class="card-tags"><span class="tag tag-teen">Teen pick</span><span class="tag tag-outdoor">Outdoor</span></div>
+          </div>
+          <div class="card-title">Spido Harbour Cruise</div>
+          <div class="card-desc">Rotterdam has one of the world's three largest ports. A 75-min Spido harbour cruise takes you past container terminals the size of towns, oil tankers, and massive dry docks. The industrial scale is genuinely awe-inspiring — the 16-year-old will be impressed.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 75 min</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €15/adult</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> Willemsplein</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🏛️</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span></div>
+          </div>
+          <div class="card-title">Depot Boijmans — Open Art Storage</div>
+          <div class="card-desc">The world's first publicly accessible art storage building — a mirror-clad dome housing 151,000 works on open shelves. Even those indifferent to art find the sheer density of masterpieces, visible through glass floors, completely mesmerising.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €20/adult</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> Museumpark</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🚲</div>
+            <div class="card-tags"><span class="tag tag-family">Family</span><span class="tag tag-outdoor">Outdoor</span></div>
+          </div>
+          <div class="card-title">Kinderdijk Windmills by Bike</div>
+          <div class="card-desc">30 min south of Rotterdam, Kinderdijk's 19 windmills are a UNESCO World Heritage site. Rent bikes on-site and cycle dyke paths alongside the mills at golden hour — a quintessentially Dutch experience that photographs cannot do justice to.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> Half day</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €18 entry + bike</div>
+            <div class="card-meta-item"><span class="mi-icon">🚗</span> 30 min drive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BREMEN ── -->
+  <section class="dest-section" id="bremen">
+    <div class="dest-header">
+      <div class="dest-num">02</div>
+      <div class="dest-title-block">
+        <div class="dest-eyebrow">🇩🇪 Germany · 1 night</div>
+        <div class="dest-city">Bremen</div>
+        <div class="dest-country">Fairy-tale lanes, medieval squares & rocket science</div>
+      </div>
+      <div class="dest-meta">
+        <div class="dest-dates">Aug 24 – 25</div>
+        <div class="dest-drive">🚗 ~2.5 hrs from Rotterdam</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🏰</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span><span class="tag tag-family">Family</span><span class="tag tag-free">Free</span></div>
+          </div>
+          <div class="card-title">Marktplatz & Town Musicians Statue</div>
+          <div class="card-desc">Bremen's medieval market square is one of Germany's finest. The Gothic town hall and Roland statue are UNESCO-listed. The bronze Town Musicians of Bremen statue — stacked donkey, dog, cat and rooster — is beloved by children and mandatory for a photo.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1.5 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> City Centre</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🌿</div>
+            <div class="card-tags"><span class="tag tag-family">Family</span><span class="tag tag-outdoor">Outdoor</span></div>
+          </div>
+          <div class="card-title">Schnoor Quarter — Storybook Lanes</div>
+          <div class="card-desc">Bremen's oldest neighbourhood is a labyrinth of cobbled lanes, 15th-century half-timbered houses, boutique shops and cosy cafés. Let the kids lead through alleys barely wide enough for two adults — it genuinely feels like stepping into a Brothers Grimm fairy tale.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1.5 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free to wander</div>
+            <div class="card-meta-item"><span class="mi-icon">🍦</span> Ice cream galore</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe rust"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🚀</div>
+            <div class="card-tags"><span class="tag tag-teen">Teen pick</span><span class="tag tag-culture">Culture</span></div>
+          </div>
+          <div class="card-title">Universum Science Centre</div>
+          <div class="card-desc">Bremen is Germany's space capital — Airbus and ESA both operate here. Universum is a hands-on science museum shaped like a silver whale, covering space exploration, the human body, and the earth. The 11-year-old will be hooked for hours; adults won't be bored either.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 3 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €18/adult, €12/child</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> Bremen Uni campus</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🍺</div>
+            <div class="card-tags"><span class="tag tag-food">Food</span><span class="tag tag-culture">Culture</span></div>
+          </div>
+          <div class="card-title">Beck's Brewery + Ratskeller Dinner</div>
+          <div class="card-desc">Beck's beer was born in Bremen in 1873. Tour the historic brewery, then head to the Ratskeller — a cellar restaurant beneath the 600-year-old Town Hall serving traditional German cuisine. One of the oldest restaurants in Europe and genuinely atmospheric.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2 hrs + dinner</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €16 tour / €20+ dinner</div>
+            <div class="card-meta-item"><span class="mi-icon">🍷</span> Reserve ahead</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HAMBURG I ── -->
+  <section class="dest-section" id="hamburg1">
+    <div class="dest-header">
+      <div class="dest-num">03</div>
+      <div class="dest-title-block">
+        <div class="dest-eyebrow">🇩🇪 Germany · 1 night · Outbound</div>
+        <div class="dest-city">Hamburg</div>
+        <div class="dest-country">Europe's gateway city — harbour, music & world-class food</div>
+      </div>
+      <div class="dest-meta">
+        <div class="dest-dates">Aug 25 – 26</div>
+        <div class="dest-drive">🚗 ~1 hr from Bremen</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🎵</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span><span class="tag tag-teen">Teen pick</span><span class="tag tag-free">Free Plaza</span></div>
+          </div>
+          <div class="card-title">Elbphilharmonie — Free Plaza Views</div>
+          <div class="card-desc">Hamburg's spectacular concert hall sits atop a historic warehouse and is one of the most ambitious buildings in Europe. Even without tickets, the free public Plaza at 37m gives 360° views over the harbour and city — stunning at any time of day.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1–2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Plaza FREE</div>
+            <div class="card-meta-item"><span class="mi-icon">🕐</span> 9am–midnight</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🚂</div>
+            <div class="card-tags"><span class="tag tag-family">Family</span><span class="tag tag-teen">Teen pick</span></div>
+          </div>
+          <div class="card-title">Miniatur Wunderland — Book in Advance!</div>
+          <div class="card-desc">The world's largest model railway — 16km of track, working airports with tiny planes that actually take off, night-and-day cycles, and over a million miniature figures. Inside the UNESCO-listed Speicherstadt warehouse district. Every age group is completely captivated; allow 3–4 hours minimum.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 3–4 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €20/adult, €13/child</div>
+            <div class="card-meta-item"><span class="mi-icon">📅</span> Book online!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe rust"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🛳️</div>
+            <div class="card-tags"><span class="tag tag-outdoor">Outdoor</span><span class="tag tag-teen">Teen pick</span></div>
+          </div>
+          <div class="card-title">HADAG Harbour Boat Tour</div>
+          <div class="card-desc">Hamburg's harbour is the 3rd largest in Europe. A 1-hour HADAG tour takes you through the Elbe shipping lanes past towering container ships, a decommissioned submarine (U-434) you can tour, and the spectacular Köhlbrandbrücke bridge. Ideal before dinner.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1 hr</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €24/adult</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> Pier 3, Landungsbrücken</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🌊</div>
+            <div class="card-tags"><span class="tag tag-outdoor">Outdoor</span><span class="tag tag-free">Free</span></div>
+          </div>
+          <div class="card-title">Alster Lakes Evening Walk</div>
+          <div class="card-desc">Hamburg's twin Alster Lakes sit at the heart of the city. An evening stroll along the Alsterarkaden — a 17th-century arcade lining the canal — is one of northern Germany's most elegant urban experiences. Rent a pedalo for the lake if the mood strikes.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1–2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free / pedalo €14/hr</div>
+            <div class="card-meta-item"><span class="mi-icon">🌅</span> Best at dusk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COPENHAGEN ── -->
+  <section class="dest-section" id="copenhagen">
+    <div class="dest-header">
+      <div class="dest-num">04</div>
+      <div class="dest-title-block">
+        <div class="dest-eyebrow">🇩🇰 Denmark · 2 nights · Trip Highlight</div>
+        <div class="dest-city">Copenhagen</div>
+        <div class="dest-country">Canals, castles, cycling & the happiest city on earth</div>
+      </div>
+      <div class="dest-meta">
+        <div class="dest-dates">Aug 26 – 28</div>
+        <div class="dest-drive">🚗 ~4.5 hrs via Øresund Bridge or ferry</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🎡</div>
+            <div class="card-tags"><span class="tag tag-family">Family</span><span class="tag tag-teen">Teen pick</span></div>
+          </div>
+          <div class="card-title">Tivoli Gardens</div>
+          <div class="card-desc">One of the world's oldest amusement parks — open since 1843, and the inspiration for Disneyland. Tivoli blends thrilling rides, breathtaking gardens and live music. The 16-year-old can tackle the Demon rollercoaster while the 11-year-old explores the gentler rides. Magical at dusk when the lanterns light up.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> Half day</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> ~DKK 165 entry + rides</div>
+            <div class="card-meta-item"><span class="mi-icon">🕐</span> Open daily in August</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🧜</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span><span class="tag tag-free">Free</span></div>
+          </div>
+          <div class="card-title">Little Mermaid & Nyhavn Canal</div>
+          <div class="card-desc">Copenhagen's bronze mermaid sits quietly at the harbour — smaller than expected, but a genuine icon. Follow it with a walk along Nyhavn's candy-coloured 17th-century townhouses, where Hans Christian Andersen once lived at No.20. The waterfront is ideal for a long lunch with outdoor tables.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free</div>
+            <div class="card-meta-item"><span class="mi-icon">🥪</span> Excellent smørrebrød nearby</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe rust"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🚲</div>
+            <div class="card-tags"><span class="tag tag-teen">Teen pick</span><span class="tag tag-outdoor">Outdoor</span></div>
+          </div>
+          <div class="card-title">Cycle Copenhagen Like a Local</div>
+          <div class="card-desc">Copenhagen has the best cycling infrastructure on earth — the famous Cycle Snake bridge, dedicated lanes everywhere, and the city is completely flat. Rent bikes and cycle to Frederiksberg Gardens, Christiania (the famous free town), and along the waterfront. The 16-year-old leads.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 3–4 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> ~DKK 90/bike/day</div>
+            <div class="card-meta-item"><span class="mi-icon">🗺</span> Free cycling maps at hotels</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🏰</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span></div>
+          </div>
+          <div class="card-title">Rosenborg Castle & Crown Jewels</div>
+          <div class="card-desc">A fairytale Renaissance castle in the heart of a royal park, housing Denmark's crown jewels — a dazzling collection of ruby-set crowns, orbs, and narwhal-ivory thrones. The castle gardens are free to wander and strikingly beautiful in late August.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> DKK 115/adult</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> Kongens Have</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🛒</div>
+            <div class="card-tags"><span class="tag tag-food">Food</span><span class="tag tag-family">Family</span></div>
+          </div>
+          <div class="card-title">Torvehallerne Food Market</div>
+          <div class="card-desc">Copenhagen's finest covered food market — 60+ stalls offering the world's best pastries, The Coffee Collective espresso, sushi, smørrebrød, and incredible Scandinavian cold cuts. Budget a long morning here before exploring; everyone will find their thing.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1.5 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> ~DKK 150–200/person</div>
+            <div class="card-meta-item"><span class="mi-icon">🕐</span> Daily, 10am–7pm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe rust"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🏊</div>
+            <div class="card-tags"><span class="tag tag-teen">Teen pick</span><span class="tag tag-outdoor">Outdoor</span><span class="tag tag-free">Free</span></div>
+          </div>
+          <div class="card-title">Islands Brygge Harbour Baths</div>
+          <div class="card-desc">Copenhagen's harbour water is so clean it's safe to swim in. The Islands Brygge Harbour Bath is a floating public pool with five pools, diving platforms and sunbathing decks. Extraordinarily popular with locals — August is perfect for this. Pack swimwear; completely free.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2–3 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> FREE</div>
+            <div class="card-meta-item"><span class="mi-icon">🏊</span> Bring swimwear!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HAMBURG II ── -->
+  <section class="dest-section" id="hamburg2">
+    <div class="dest-header">
+      <div class="dest-num">05</div>
+      <div class="dest-title-block">
+        <div class="dest-eyebrow">🇩🇪 Germany · 1 night · Return · via Lübeck</div>
+        <div class="dest-city">Hamburg <span style="font-size:0.55em; font-weight:300; font-style:italic;"> + Lübeck stopover</span></div>
+        <div class="dest-country">Medieval marzipan city on the way home</div>
+      </div>
+      <div class="dest-meta">
+        <div class="dest-dates">Aug 28 – 29</div>
+        <div class="dest-drive">🚗 CPH → Lübeck (2 hrs) → Hamburg (1 hr)</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🏯</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span><span class="tag tag-family">Family</span></div>
+          </div>
+          <div class="card-title">Lübeck — Holstentor & Marzipan</div>
+          <div class="card-desc">Lübeck's twin-towered Holstentor gate is one of Germany's most photographed monuments. The medieval island city (UNESCO) takes 2 hours on foot. Don't leave without visiting Niederegger — Lübeck's legendary marzipan shop, making Europe's finest marzipan since 1806.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2–3 hrs stopover</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free to explore</div>
+            <div class="card-meta-item"><span class="mi-icon">🍬</span> Marzipan shopping!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🎸</div>
+            <div class="card-tags"><span class="tag tag-teen">Teen pick</span><span class="tag tag-culture">Culture</span></div>
+          </div>
+          <div class="card-title">Beatles History — The Reeperbahn</div>
+          <div class="card-desc">The Beatles spent over 1,000 hours playing Hamburg clubs before they were famous. The Beatles-Platz memorial, Grosse Freiheit clubs, and the Star-Club site tell the story of how Hamburg made the greatest band in history. Evening walking tours available — perfect after-dinner activity.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free / €15 museum</div>
+            <div class="card-meta-item"><span class="mi-icon">🎤</span> Evening tours available</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe rust"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🌆</div>
+            <div class="card-tags"><span class="tag tag-outdoor">Outdoor</span><span class="tag tag-free">Free</span></div>
+          </div>
+          <div class="card-title">Speicherstadt at Golden Hour</div>
+          <div class="card-desc">Hamburg's UNESCO warehouse district looks stunning in the early evening light — red-brick Gothic buildings reflected in mirror-still canals, with the Elbphilharmonie rising dramatically behind them. Walk from the concert hall south through the district as the sun sets over the Elbe.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1.5 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free</div>
+            <div class="card-meta-item"><span class="mi-icon">🌅</span> Best at sunset</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🦁</div>
+            <div class="card-tags"><span class="tag tag-family">Family</span></div>
+          </div>
+          <div class="card-title">Hagenbeck's Tierpark Zoo</div>
+          <div class="card-desc">Founded in 1907 — the first zoo in the world to use open-air enclosures without bars. Home to over 1,800 animals in park-like settings. The 11-year-old will love the tropical aquarium and planetarium within the grounds. A great full-morning option if you arrive from Lübeck early.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 3–4 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €24/adult, €16/child</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> West Hamburg</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GIETHOORN ── -->
+  <section class="dest-section" id="giethoorn">
+    <div class="dest-header">
+      <div class="dest-num">06</div>
+      <div class="dest-title-block">
+        <div class="dest-eyebrow">🇳🇱 Netherlands · 2 nights</div>
+        <div class="dest-city">Giethoorn</div>
+        <div class="dest-country">The car-free village that moves entirely by boat</div>
+      </div>
+      <div class="dest-meta">
+        <div class="dest-dates">Aug 29 – 31</div>
+        <div class="dest-drive">🚗 ~3.5 hrs from Hamburg</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">⛵</div>
+            <div class="card-tags"><span class="tag tag-family">Family</span><span class="tag tag-teen">Teen pick</span></div>
+          </div>
+          <div class="card-title">Self-Drive Whisper Boat Through the Village</div>
+          <div class="card-desc">Giethoorn has no roads — it moves by canal. Rent an electric "whisper boat" (no licence needed) and navigate through 8km of waterways lined with thatched-roof farmhouses and 176 wooden bridges. The 16-year-old can captain. Utterly serene and unlike anything else in Europe.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2–3 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €30–50/hr for group boat</div>
+            <div class="card-meta-item"><span class="mi-icon">📅</span> Book ahead in summer!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🚴</div>
+            <div class="card-tags"><span class="tag tag-family">Family</span><span class="tag tag-outdoor">Outdoor</span></div>
+          </div>
+          <div class="card-title">Weerribben-Wieden National Park by Bike</div>
+          <div class="card-desc">The vast wetland national park surrounding Giethoorn has flat cycling routes through peat lakes, reed marshes, and nature reserves. Rent bikes for the 20km "Giethoorn Circular" — you'll spot herons, otters, and extraordinary reflections in the water. Manageable for all ages.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 3–4 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €10/bike/day</div>
+            <div class="card-meta-item"><span class="mi-icon">🦢</span> Excellent wildlife spotting</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe rust"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🏡</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span></div>
+          </div>
+          <div class="card-title">'t Olde Maat Uus Village Museum</div>
+          <div class="card-desc">A charming farmhouse museum showing life in Giethoorn from 1700 to 1900 — peat-cutting tools, traditional Dutch dress, old kitchens, and living quarters. Small and perfectly formed, it gives real context to why this extraordinary village exists in the middle of a Dutch marsh.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1 hr</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €5/adult</div>
+            <div class="card-meta-item"><span class="mi-icon">📍</span> Central village</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🌅</div>
+            <div class="card-tags"><span class="tag tag-outdoor">Outdoor</span><span class="tag tag-free">Free</span></div>
+          </div>
+          <div class="card-title">Early Morning Walk — Europe's Most Peaceful Village</div>
+          <div class="card-desc">At 7am, before the day-trippers arrive, Giethoorn is absolutely silent — only birdsong and water. Thatched houses and their reflections in mirror-still canals in the morning mist make this one of the most photogenic places in Europe. Simply walk and absorb it.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1 hr</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free</div>
+            <div class="card-meta-item"><span class="mi-icon">🌄</span> Best at 7am or 7pm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AMSTERDAM ── -->
+  <section class="dest-section" id="amsterdam">
+    <div class="dest-header">
+      <div class="dest-num">07</div>
+      <div class="dest-title-block">
+        <div class="dest-eyebrow">🇳🇱 Netherlands · Final night ✈ Fly Sep 1</div>
+        <div class="dest-city">Amsterdam</div>
+        <div class="dest-country">Golden Age canals, world-class museums & perfect goodbyes</div>
+      </div>
+      <div class="dest-meta">
+        <div class="dest-dates">Aug 31 – Sep 1</div>
+        <div class="dest-drive">🚗 ~1.5 hrs from Giethoorn</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🚤</div>
+            <div class="card-tags"><span class="tag tag-family">Family</span><span class="tag tag-outdoor">Outdoor</span></div>
+          </div>
+          <div class="card-title">Canal Ring Boat Tour</div>
+          <div class="card-desc">Amsterdam's 17th-century canal ring is a UNESCO World Heritage Site. A 1-hour guided boat tour from Centraal Station passes 1,550 bridges, the narrowest house in the world, and Anne Frank's house from the water — the best way to understand the city's extraordinary geography.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 1 hr</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €17/adult</div>
+            <div class="card-meta-item"><span class="mi-icon">🕐</span> Every 30 min from Centraal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe amber"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🎨</div>
+            <div class="card-tags"><span class="tag tag-culture">Culture</span><span class="tag tag-teen">Teen pick</span></div>
+          </div>
+          <div class="card-title">Rijksmuseum — The Night Watch</div>
+          <div class="card-desc">Home to Rembrandt's Night Watch and Vermeer's Milkmaid — one of the world's great museums. The Night Watch in person is genuinely overwhelming in scale and drama. Under-18s enter free. The building's great hall alone is worth the visit; book timed entry online before arriving.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2–3 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> €22.50/adult, FREE under 18</div>
+            <div class="card-meta-item"><span class="mi-icon">📅</span> Book timed entry online!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe rust"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🌷</div>
+            <div class="card-tags"><span class="tag tag-outdoor">Outdoor</span><span class="tag tag-free">Free</span></div>
+          </div>
+          <div class="card-title">Vondelpark — Last Afternoon Picnic</div>
+          <div class="card-desc">Amsterdam's great park buzzes in late August with live music, street performers, and families. Grab picnic supplies from the Albert Cuyp Market (15 min walk) and spend your final European afternoon sprawled on the grass — the perfect way to mark the end of an extraordinary trip.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Free</div>
+            <div class="card-meta-item"><span class="mi-icon">🎶</span> Live music most evenings</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-emoji">🧀</div>
+            <div class="card-tags"><span class="tag tag-food">Food</span><span class="tag tag-family">Family</span></div>
+          </div>
+          <div class="card-title">Jordaan Food Walk — Last Night Treats</div>
+          <div class="card-desc">Amsterdam's most charming neighbourhood: cosy brown cafés, galleries, and perfect street food. Try poffertjes (tiny Dutch pancakes), raw herring from a haringkar, and a fresh stroopwafel warm off the iron. These are the tastes you'll talk about on the flight home.</div>
+          <div class="card-footer">
+            <div class="card-meta-item"><span class="mi-icon">⏱</span> 2 hrs</div>
+            <div class="card-meta-item"><span class="mi-icon">💶</span> Snacks €2–8</div>
+            <div class="card-meta-item"><span class="mi-icon">🍪</span> Don't skip the stroopwafel!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /destinations -->
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="site-footer">
+  <div class="ft-title">Have the most wonderful trip 🌍</div>
+  <div>Made with love by <strong>Neeraj Kohli</strong> &nbsp;·&nbsp; For <strong>Cheshta, Rajat</strong> & family &nbsp;·&nbsp; Euro '26</div>
+  <div style="margin-top:8px; font-size:11px; opacity:0.4;">Rotterdam · Bremen · Hamburg · Copenhagen · Giethoorn · Amsterdam</div>
+</footer>
+
+<script>
+// Highlight active nav item based on scroll position
+const sections = document.querySelectorAll('.dest-section');
+const navItems = document.querySelectorAll('.nav-item');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(item => item.classList.remove('active'));
+      const id = entry.target.getAttribute('id');
+      const activeLink = document.querySelector(`.nav-item[href="#${id}"]`);
+      if (activeLink) {
+        activeLink.classList.add('active');
+        activeLink.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
